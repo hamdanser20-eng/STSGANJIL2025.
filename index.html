@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Penjualan UMKM Kuliner</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #1cc88a;
+            --danger-color: #e74a3b;
+            --warning-color: #f6c23e;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 0.75rem 1.25rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            border-color: var(--warning-color);
+            color: #fff;
+        }
+        
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            padding: 48px 0 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        
+        .sidebar-sticky {
+            position: relative;
+            top: 0;
+            height: calc(100vh - 48px);
+            padding-top: 0.5rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        .sidebar .nav-link {
+            font-weight: 500;
+            color: #333;
+            padding: 0.75rem 1rem;
+        }
+        
+        .sidebar .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .sidebar .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .sidebar-heading {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        
+        .main-content {
+            margin-left: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+        
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            border-left: 0.25rem solid var(--primary-color);
+        }
+        
+        .stat-card.success {
+            border-left-color: var(--secondary-color);
+        }
+        
+        .stat-card.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        .stat-card.danger {
+            border-left-color: var(--danger-color);
+        }
+        
+        .action-buttons .btn {
+            margin-right: 5px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i>
+                UMKM Kuliner
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#">
+                    <i class="fas fa-user-circle fa-fw"></i>
+                    Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="sidebar-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="barang">
+                                <i class="fas fa-box me-2"></i>
+                                Data Barang
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="penjualan">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                Data Penjualan
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="page-title">Dashboard</h1>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Total Barang
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="total-barang">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-box fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card success h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Total Penjualan
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="total-penjualan">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card warning h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                Barang Stok Sedikit
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="stok-sedikit">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card stat-card danger h-100">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                                Barang Habis
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="stok-habis">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-times-circle fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Barang Stok Sedikit</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="table-stok-sedikit" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nama Barang</th>
+                                                    <th>Stok</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Data akan diisi oleh JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="m-0 font-weight-bold text-primary">Penjualan Terbaru</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="table-penjualan-terbaru" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Barang</th>
+                                                    <th>Jumlah</th>
+                                                    <th>Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Data akan diisi oleh JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Barang Section -->
+                <section id="barang-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="page-title">Data Barang</h1>
+                        <button class="btn btn-primary" id="tambah-barang-btn">
+                            <i class="fas fa-plus me-1"></i>
+                            Tambah Barang
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="table-barang" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Nama Barang</th>
+                                            <th>Harga</th>
+                                            <th>Stok</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Penjualan Section -->
+                <section id="penjualan-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="page-title">Data Penjualan</h1>
+                        <button class="btn btn-primary" id="tambah-penjualan-btn">
+                            <i class="fas fa-plus me-1"></i>
+                            Tambah Penjualan
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="table-penjualan" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Tanggal</th>
+                                            <th>Barang</th>
+                                            <th>Jumlah</th>
+                                            <th>Total Harga</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Barang -->
+    <div class="modal fade" id="modal-barang" tabindex="-1" aria-labelledby="modal-barang-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-barang-label">Tambah Barang</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-barang">
+                        <input type="hidden" id="barang-id">
+                        <div class="mb-3">
+                            <label for="nama-barang" class="form-label required">Nama Barang</label>
+                            <input type="text" class="form-control" id="nama-barang" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="harga-barang" class="form-label required">Harga</label>
+                            <input type="number" class="form-control" id="harga-barang" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="stok-barang" class="form-label required">Stok</label>
+                            <input type="number" class="form-control" id="stok-barang" min="0" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="simpan-barang-btn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- Modal Tambah/Edit Penjualan -->
+    <div class="modal fade" id="modal-penjualan" tabindex="-1" aria-labelledby="modal-penjualan-label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-penjualan-label">Tambah Penjualan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-penjualan">
+                        <input type="hidden" id="penjualan-id">
+                        <div class="mb-3">
+                            <label for="barang-dijual" class="form-label required">Barang</label>
+                            <select class="form-control" id="barang-dijual" required>
+                                <option value="">Pilih Barang</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="jumlah-dijual" class="form-label required">Jumlah</label>
+                            <input type="number" class="form-control" id="jumlah-dijual" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="total-harga" class="form-label required">Total Harga</label>
+                            <input type="number" class="form-control" id="total-harga" min="0" readonly>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="simpan-penjualan-btn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js';
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDocs,
+            getDoc,
+            addDoc,
+            deleteDoc,
+            updateDoc,
+            query,
+            orderBy,
+            onSnapshot
+        } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js';
+
+        // Konfigurasi Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyAR8nOkH-0Ik8fwcEMgjsnqKXMvR-qQqUk",
+  authDomain: "insancemerlang-3b037.firebaseapp.com",
+  projectId: "insancemerlang-3b037",
+  storageBucket: "insancemerlang-3b037.firebasestorage.app",
+  messagingSenderId: "150953324871",
+  appId: "1:150953324871:web:fe3d3214ce3bc6e1121c62",
+  measurementId: "G-1R8MDPMGPK"
+};
+
+        // Inisialisasi Firebase
+        const aplikasi = initializeApp(firebaseConfig);
+        const basisdata = getFirestore(aplikasi);
+
+        // Fungsi untuk mengambil daftar barang
+        export async function ambilDaftarBarang() {
+            const refDokumen = collection(basisdata, "barang");
+            const kueri = query(refDokumen, orderBy("nama"));
+            const cuplikankueri = await getDocs(kueri);
+
+            let hasilkueri = [];
+            cuplikankueri.forEach((dokumen) => {
+                hasilkueri.push({
+                    id: dokumen.id,
+                    nama: dokumen.data().nama,
+                    harga: dokumen.data().harga,
+                    stok: dokumen.data().stok
+                });
+            });
+
+            return hasilkueri;
+        }
+
+        // Fungsi untuk menambah barang
+        export async function tambahBarang(nama, harga, stok) {
+            try {
+                const refDokumen = await addDoc(collection(basisdata, "barang"), {
+                    nama: nama,
+                    harga: parseInt(harga),
+                    stok: parseInt(stok)
+                });
+                
+                console.log("Berhasil menyimpan data barang");
+                return true;
+            } catch (error) {
+                console.log("Gagal menyimpan data barang", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk mengedit barang
+        export async function editBarang(id, nama, harga, stok) {
+            try {
+                const refDokumen = doc(basisdata, "barang", id);
+                await updateDoc(refDokumen, {
+                    nama: nama,
+                    harga: parseInt(harga),
+                    stok: parseInt(stok)
+                });
+                
+                console.log("Berhasil mengedit data barang");
+                return true;
+            } catch (error) {
+                console.log("Gagal mengedit data barang", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk menghapus barang
+        export async function hapusBarang(id) {
+            try {
+                await deleteDoc(doc(basisdata, "barang", id));
+                console.log("Berhasil menghapus data barang");
+                return true;
+            } catch (error) {
+                console.log("Gagal menghapus data barang", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk mengambil daftar penjualan
+        export async function ambilDaftarPenjualan() {
+            const refDokumen = collection(basisdata, "penjualan");
+            const kueri = query(refDokumen, orderBy("tanggal", "desc"));
+            const cuplikankueri = await getDocs(kueri);
+
+            let hasilkueri = [];
+            cuplikankueri.forEach((dokumen) => {
+                const data = dokumen.data();
+                hasilkueri.push({
+                    id: dokumen.id,
+                    barangId: data.barangId,
+                    namaBarang: data.namaBarang,
+                    jumlah: data.jumlah,
+                    totalHarga: data.totalHarga,
+                    tanggal: data.tanggal ? new Date(data.tanggal.toDate()) : new Date()
+                });
+            });
+
+            return hasilkueri;
+        }
+
+        // Fungsi untuk menambah penjualan
+        export async function tambahPenjualan(barangId, namaBarang, jumlah, totalHarga) {
+            try {
+                const refDokumen = await addDoc(collection(basisdata, "penjualan"), {
+                    barangId: barangId,
+                    namaBarang: namaBarang,
+                    jumlah: parseInt(jumlah),
+                    totalHarga: parseInt(totalHarga),
+                    tanggal: new Date()
+                });
+                
+                console.log("Berhasil menyimpan data penjualan");
+                return true;
+            } catch (error) {
+                console.log("Gagal menyimpan data penjualan", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk mengedit penjualan
+        export async function editPenjualan(id, barangId, namaBarang, jumlah, totalHarga) {
+            try {
+                const refDokumen = doc(basisdata, "penjualan", id);
+                await updateDoc(refDokumen, {
+                    barangId: barangId,
+                    namaBarang: namaBarang,
+                    jumlah: parseInt(jumlah),
+                    totalHarga: parseInt(totalHarga)
+                });
+                
+                console.log("Berhasil mengedit data penjualan");
+                return true;
+            } catch (error) {
+                console.log("Gagal mengedit data penjualan", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk menghapus penjualan
+        export async function hapusPenjualan(id) {
+            try {
+                await deleteDoc(doc(basisdata, "penjualan", id));
+                console.log("Berhasil menghapus data penjualan");
+                return true;
+            } catch (error) {
+                console.log("Gagal menghapus data penjualan", error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk format mata uang
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Fungsi untuk format tanggal
+        function formatTanggal(tanggal) {
+            return new Intl.DateTimeFormat('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).format(tanggal);
+        }
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variabel global
+            let daftarBarang = [];
+            let daftarPenjualan = [];
+            
+            // Elemen DOM
+            const sectionDashboard = document.getElementById('dashboard-section');
+            const sectionBarang = document.getElementById('barang-section');
+            const sectionPenjualan = document.getElementById('penjualan-section');
+            
+            const modalBarang = new bootstrap.Modal(document.getElementById('modal-barang'));
+            const modalPenjualan = new bootstrap.Modal(document.getElementById('modal-penjualan'));
+            
+            const formBarang = document.getElementById('form-barang');
+            const formPenjualan = document.getElementById('form-penjualan');
+            
+            const tableBarang = document.getElementById('table-barang').getElementsByTagName('tbody')[0];
+            const tablePenjualan = document.getElementById('table-penjualan').getElementsByTagName('tbody')[0];
+            const tableStokSedikit = document.getElementById('table-stok-sedikit').getElementsByTagName('tbody')[0];
+            const tablePenjualanTerbaru = document.getElementById('table-penjualan-terbaru').getElementsByTagName('tbody')[0];
+            
+            // Event listener untuk navigasi
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas active dari semua link
+                    document.querySelectorAll('.sidebar .nav-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Tambah kelas active ke link yang diklik
+                    this.classList.add('active');
+                    
+                    // Sembunyikan semua section
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    // Tampilkan section yang sesuai
+                    const sectionId = this.getAttribute('data-section') + '-section';
+                    document.getElementById(sectionId).style.display = 'block';
+                    
+                    // Muat ulang data jika diperlukan
+                    if (sectionId === 'barang-section') {
+                        muatDataBarang();
+                    } else if (sectionId === 'penjualan-section') {
+                        muatDataPenjualan();
+                    } else if (sectionId === 'dashboard-section') {
+                        muatDashboard();
+                    }
+                });
+            });
+            
+            // Event listener untuk tombol tambah barang
+            document.getElementById('tambah-barang-btn').addEventListener('click', function() {
+                document.getElementById('modal-barang-label').textContent = 'Tambah Barang';
+                formBarang.reset();
+                document.getElementById('barang-id').value = '';
+                modalBarang.show();
+            });
+            
+            // Event listener untuk tombol simpan barang
+            document.getElementById('simpan-barang-btn').addEventListener('click', async function() {
+                const id = document.getElementById('barang-id').value;
+                const nama = document.getElementById('nama-barang').value;
+                const harga = document.getElementById('harga-barang').value;
+                const stok = document.getElementById('stok-barang').value;
+                
+                // Validasi form
+                if (!nama || !harga || !stok) {
+                    alert('Semua field harus diisi!');
+                    return;
+                }
+                
+                let berhasil;
+                if (id) {
+                    // Edit barang
+                    berhasil = await editBarang(id, nama, harga, stok);
+                } else {
+                    // Tambah barang
+                    berhasil = await tambahBarang(nama, harga, stok);
+                }
+                
+                if (berhasil) {
+                    modalBarang.hide();
+                    muatDataBarang();
+                    muatDashboard();
+                } else {
+                    alert('Terjadi kesalahan saat menyimpan data!');
+                }
+            });
+            
+            // Event listener untuk tombol tambah penjualan
+            document.getElementById('tambah-penjualan-btn').addEventListener('click', function() {
+                document.getElementById('modal-penjualan-label').textContent = 'Tambah Penjualan';
+                formPenjualan.reset();
+                document.getElementById('penjualan-id').value = '';
+                document.getElementById('total-harga').value = '';
+                
+                // Isi dropdown barang
+                const dropdownBarang = document.getElementById('barang-dijual');
+                dropdownBarang.innerHTML = '<option value="">Pilih Barang</option>';
+                
+                daftarBarang.forEach(barang => {
+                    if (barang.stok > 0) {
+                        const option = document.createElement('option');
+                        option.value = barang.id;
+                        option.textContent = `${barang.nama} (Stok: ${barang.stok})`;
+                        option.setAttribute('data-harga', barang.harga);
+                        dropdownBarang.appendChild(option);
+                    }
+                });
+                
+                modalPenjualan.show();
+            });
+            
+            // Event listener untuk perubahan barang yang dijual
+            document.getElementById('barang-dijual').addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const harga = selectedOption.getAttribute('data-harga') || 0;
+                const jumlah = document.getElementById('jumlah-dijual').value || 0;
+                
+                document.getElementById('total-harga').value = harga * jumlah;
+            });
+            
+            // Event listener untuk perubahan jumlah barang
+            document.getElementById('jumlah-dijual').addEventListener('input', function() {
+                const selectedOption = document.getElementById('barang-dijual').options[document.getElementById('barang-dijual').selectedIndex];
+                const harga = selectedOption ? selectedOption.getAttribute('data-harga') || 0 : 0;
+                const jumlah = this.value || 0;
+                
+                document.getElementById('total-harga').value = harga * jumlah;
+            });
+            
+            // Event listener untuk tombol simpan penjualan
+            document.getElementById('simpan-penjualan-btn').addEventListener('click', async function() {
+                const id = document.getElementById('penjualan-id').value;
+                const barangId = document.getElementById('barang-dijual').value;
+                const jumlah = document.getElementById('jumlah-dijual').value;
+                const totalHarga = document.getElementById('total-harga').value;
+                
+                // Validasi form
+                if (!barangId || !jumlah || !totalHarga) {
+                    alert('Semua field harus diisi!');
+                    return;
+                }
+                
+                // Cek stok barang
+                const barang = daftarBarang.find(b => b.id === barangId);
+                if (!barang) {
+                    alert('Barang tidak ditemukan!');
+                    return;
+                }
+                
+                if (parseInt(jumlah) > barang.stok) {
+                    alert(`Stok tidak mencukupi! Stok tersedia: ${barang.stok}`);
+                    return;
+                }
+                
+                const namaBarang = barang.nama;
+                
+                let berhasil;
+                if (id) {
+                    // Edit penjualan
+                    berhasil = await editPenjualan(id, barangId, namaBarang, jumlah, totalHarga);
+                } else {
+                    // Tambah penjualan
+                    berhasil = await tambahPenjualan(barangId, namaBarang, jumlah, totalHarga);
+                }
+                
+                if (berhasil) {
+                    modalPenjualan.hide();
+                    muatDataPenjualan();
+                    muatDashboard();
+                } else {
+                    alert('Terjadi kesalahan saat menyimpan data!');
+                }
+            });
+            
+            // Fungsi untuk memuat data barang
+            async function muatDataBarang() {
+                daftarBarang = await ambilDaftarBarang();
+                
+                // Kosongkan tabel
+                tableBarang.innerHTML = '';
+                
+                // Isi tabel dengan data
+                daftarBarang.forEach((barang, index) => {
+                    const row = tableBarang.insertRow();
+                    
+                    const cellNo = row.insertCell(0);
+                    const cellNama = row.insertCell(1);
+                    const cellHarga = row.insertCell(2);
+                    const cellStok = row.insertCell(3);
+                    const cellAksi = row.insertCell(4);
+                    
+                    cellNo.textContent = index + 1;
+                    cellNama.textContent = barang.nama;
+                    cellHarga.textContent = formatRupiah(barang.harga);
+                    cellStok.textContent = barang.stok;
+                    
+                    // Tambah kelas untuk stok sedikit atau habis
+                    if (barang.stok === 0) {
+                        row.classList.add('table-danger');
+                    } else if (barang.stok < 5) {
+                        row.classList.add('table-warning');
+                    }
+                    
+                    // Tombol aksi
+                    cellAksi.innerHTML = `
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-warning edit-barang" data-id="${barang.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger hapus-barang" data-id="${barang.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                
+                // Event listener untuk tombol edit barang
+                document.querySelectorAll('.edit-barang').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const barang = daftarBarang.find(b => b.id === id);
+                        
+                        if (barang) {
+                            document.getElementById('modal-barang-label').textContent = 'Edit Barang';
+                            document.getElementById('barang-id').value = barang.id;
+                            document.getElementById('nama-barang').value = barang.nama;
+                            document.getElementById('harga-barang').value = barang.harga;
+                            document.getElementById('stok-barang').value = barang.stok;
+                            
+                            modalBarang.show();
+                        }
+                    });
+                });
+                
+                // Event listener untuk tombol hapus barang
+                document.querySelectorAll('.hapus-barang').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        
+                        if (confirm('Apakah Anda yakin ingin menghapus barang ini?')) {
+                            hapusBarang(id).then(berhasil => {
+                                if (berhasil) {
+                                    muatDataBarang();
+                                    muatDashboard();
+                                } else {
+                                    alert('Terjadi kesalahan saat menghapus data!');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+            
+            // Fungsi untuk memuat data penjualan
+            async function muatDataPenjualan() {
+                daftarPenjualan = await ambilDaftarPenjualan();
+                
+                // Kosongkan tabel
+                tablePenjualan.innerHTML = '';
+                
+                // Isi tabel dengan data
+                daftarPenjualan.forEach((penjualan, index) => {
+                    const row = tablePenjualan.insertRow();
+                    
+                    const cellNo = row.insertCell(0);
+                    const cellTanggal = row.insertCell(1);
+                    const cellBarang = row.insertCell(2);
+                    const cellJumlah = row.insertCell(3);
+                    const cellTotal = row.insertCell(4);
+                    const cellAksi = row.insertCell(5);
+                    
+                    cellNo.textContent = index + 1;
+                    cellTanggal.textContent = formatTanggal(penjualan.tanggal);
+                    cellBarang.textContent = penjualan.namaBarang;
+                    cellJumlah.textContent = penjualan.jumlah;
+                    cellTotal.textContent = formatRupiah(penjualan.totalHarga);
+                    
+                    // Tombol aksi
+                    cellAksi.innerHTML = `
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-warning edit-penjualan" data-id="${penjualan.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger hapus-penjualan" data-id="${penjualan.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                // Event listener untuk tombol edit penjualan
+                document.querySelectorAll('.edit-penjualan').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        const penjualan = daftarPenjualan.find(p => p.id === id);
+                        
+                        if (penjualan) {
+                            document.getElementById('modal-penjualan-label').textContent = 'Edit Penjualan';
+                            document.getElementById('penjualan-id').value = penjualan.id;
+                            
+                            // Isi dropdown barang
+                            const dropdownBarang = document.getElementById('barang-dijual');
+                            dropdownBarang.innerHTML = '<option value="">Pilih Barang</option>';
+                            
+                            daftarBarang.forEach(barang => {
+                                const option = document.createElement('option');
+                                option.value = barang.id;
+                                option.textContent = `${barang.nama} (Stok: ${barang.stok})`;
+                                option.setAttribute('data-harga', barang.harga);
+                                
+                                if (barang.id === penjualan.barangId) {
+                                    option.selected = true;
+                                }
+                                
+                                dropdownBarang.appendChild(option);
+                            });
+                            
+                            document.getElementById('jumlah-dijual').value = penjualan.jumlah;
+                            document.getElementById('total-harga').value = penjualan.totalHarga;
+                            
+                            modalPenjualan.show();
+                        }
+                    });
+                });
+                
+                // Event listener untuk tombol hapus penjualan
+                document.querySelectorAll('.hapus-penjualan').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        
+                        if (confirm('Apakah Anda yakin ingin menghapus penjualan ini?')) {
+                            hapusPenjualan(id).then(berhasil => {
+                                if (berhasil) {
+                                    muatDataPenjualan();
+                                    muatDashboard();
+                                } else {
+                                    alert('Terjadi kesalahan saat menghapus data!');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+            
+            // Fungsi untuk memuat dashboard
+            async function muatDashboard() {
+                // Muat ulang data
+                daftarBarang = await ambilDaftarBarang();
+                daftarPenjualan = await ambilDaftarPenjualan();
+                
+                // Update statistik
+                document.getElementById('total-barang').textContent = daftarBarang.length;
+                document.getElementById('total-penjualan').textContent = daftarPenjualan.length;
+                
+                // Hitung barang dengan stok sedikit (< 5) dan habis (0)
+                const stokSedikit = daftarBarang.filter(barang => barang.stok < 5 && barang.stok > 0).length;
+                const stokHabis = daftarBarang.filter(barang => barang.stok === 0).length;
+                
+                document.getElementById('stok-sedikit').textContent = stokSedikit;
+                document.getElementById('stok-habis').textContent = stokHabis;
+                
+                // Update tabel barang stok sedikit
+                tableStokSedikit.innerHTML = '';
+                const barangStokSedikit = daftarBarang.filter(barang => barang.stok < 5 && barang.stok > 0);
+                
+                barangStokSedikit.forEach(barang => {
+                    const row = tableStokSedikit.insertRow();
+                    
+                    const cellNama = row.insertCell(0);
+                    const cellStok = row.insertCell(1);
+                    
+                    cellNama.textContent = barang.nama;
+                    cellStok.textContent = barang.stok;
+                });
+                
+                // Update tabel penjualan terbaru
+                tablePenjualanTerbaru.innerHTML = '';
+                const penjualanTerbaru = daftarPenjualan.slice(0, 5); // Ambil 5 penjualan terbaru
+                
+                penjualanTerbaru.forEach(penjualan => {
+                    const row = tablePenjualanTerbaru.insertRow();
+                    
+                    const cellBarang = row.insertCell(0);
+                    const cellJumlah = row.insertCell(1);
+                    const cellTotal = row.insertCell(2);
+                    
+                    cellBarang.textContent = penjualan.namaBarang;
+                    cellJumlah.textContent = penjualan.jumlah;
+                    cellTotal.textContent = formatRupiah(penjualan.totalHarga);
+                });
+            }
+            
+            // Muat dashboard saat pertama kali load
+            muatDashboard();
+        });
+    </script>
+</body>
+</html>
